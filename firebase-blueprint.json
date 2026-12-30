@@ -1,0 +1,74 @@
+{
+  "entities": {
+    "LessonProgress": {
+      "title": "LessonProgress",
+      "description": "Cloud-synced learning progress for a user on a single HSK 6 lesson.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "scores": {
+          "type": "object",
+          "description": "Best percentage scores keyed by SkillKey."
+        },
+        "srs": {
+          "type": "object",
+          "description": "Spaced repetition records keyed by vocabulary word."
+        },
+        "days": {
+          "type": "object",
+          "description": "Daily task completion flags keyed by day index string."
+        },
+        "mem": {
+          "type": "object",
+          "description": "Memory status (0/1/2) and updated timestamp keyed by word or dictation segment."
+        },
+        "col": {
+          "type": "object",
+          "description": "Saved/learned status and notes keyed by collocation phrase."
+        },
+        "extra": {
+          "type": "array",
+          "description": "User-added vocabulary entries stored as flat objects (max 100 items)."
+        },
+        "essay": {
+          "type": "string",
+          "description": "Draft summary essay in Chinese (max 20000 chars).",
+          "maxLength": 20000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the progress document was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the progress document was last updated."
+        }
+      },
+      "required": [
+        "ownerId",
+        "scores",
+        "srs",
+        "days",
+        "mem",
+        "col",
+        "extra",
+        "essay",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/progress/{lessonId}": {
+      "schema": {
+        "$ref": "#/entities/LessonProgress"
+      },
+      "description": "Per-user, private lesson progress document containing scores, SRS, streak days, memorization marks, collocations, custom vocabulary, and essay draft."
+    }
+  }
+}

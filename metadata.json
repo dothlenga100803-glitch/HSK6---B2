@@ -1,0 +1,8 @@
+{
+  "name": "Remix HSK 6 · Bài 2 · 父母之爱",
+  "description": "BÀI 2 - HSK6",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
